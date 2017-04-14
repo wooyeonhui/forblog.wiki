@@ -17,3 +17,8 @@ Javascript는 1995년 BrendanEich(Nescape)이 Navigator 2 를 위하여 웹페�
 1997년 7월 ECMA-262라 불리는 명세가 완성되었고 상표권의 문제로 Javascript는 ECMAscript로 명명되었다. 이후 1999년 ECMAScript3(ES3)이 공개되었고 10년만인 2009년 출시된 ECMAScript 5 (es5)는 HTML5와 함께 출현한 표준안이다.
 
 2015년 ECMAScipt6(ES6)가 공개되었고, let keyword,module system,Arrow Function,class등이 추가되었다.ES5에서 ES6로의 버전업은 기능 상의 큰 변화가 없었고 이후의 버전업은 작은 기능의 추가 레벨로 매년 공개할 것으로 예고되었다.
+
+## Browsers Support
+
+2017년 1월, 대부분의 브라우저는 ES6을 지원하고 있지만 100%는 아니다. 그리고 Node.js경으 v4부터 지원을 시작하였다.
+브라우저의ES6 지원은 점차 확대될 것으로 기대되지만 지금 당장 ES6를 사용하고자 한다면 babel,traceur또는 typescript와 같은 Transpiler를 사용하여야 한다.
