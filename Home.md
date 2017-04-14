@@ -3,5 +3,5 @@
 
 ***
 
---*  [[JavaScript]]
---*  [[Java]]
+-- *  [[JavaScript]]
+-- *  [[Java]]
