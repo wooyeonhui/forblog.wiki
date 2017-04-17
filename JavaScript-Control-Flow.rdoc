@@ -1,0 +1,58 @@
+제어문(Control flow statement)은 조건에 따른 명령 실행(조건문)이나 반복 실행(반복문)이 필요할 때 사용된다.
+일반적으로 코드는 위에서 아래 방향으로 순차적 실행을 하지만 실행 순서를 변경하거나 조건에 따라 실행 여부를 결정하기도 하고 반복할 수도 있다.
+
+== 1. 블록 구문(Block statement)
+
+블록 구문(Block statement)는 구문들의 집합으로 가장 기본이 되는 구문이다. (블록은 중괄호로 그 범위를 정한다) 블록 구문은 일반적으로 함수, 객체리터럴, 흐름 제어 구문(control flow statement)에서 사용된다. (e.g.if,for,while)
+
+//함수
+function foo(){
+  var x = 1, y = 2;
+  console.log(x + y)
+}
+foo();
+
+//객체리터럴
+var obj = {
+  x : 1,
+  y : 2
+};
+console.log(obj.x +obj.y);
+
+//흐름 제어 구문(control flow statement)
+var x = 0;
+while (x < 10){
+  x++;
+}
+console.log(x);
+
+
+== 2. 조건문(Conditional statement)
+프로그래밍(coding)이란 변수를 통해 값을 저장하고 참조하며 연산자로 값은 연산, 평가하고 조건문과 반복믄에 의한 흐름제어로 데이터의 흐름을 제어하고 함수로 구문의 집합을 만들며 객체, 배열 등으로 자료를 구조화한다.
+
+ - 프로그래밍은 요구사항의 집합을 분석하여 적절한 자료구조와 함수의 집합으로 변환한 후 그 흐름을 제어하는 것이다.
+
+데이터의 흐름을 제어한다는 것은 일정 조건에 따른 의사결정(decision)을 통해 다음 진행 흐름으로 유도(Control flow)하는 것이다.
+이는 가장 원시적인 형태의 인공 지능(Artificial Intelligence)을 부여하는 것이라고 볼 수 있다. 즉 의사결정(상활판단)의 기준을 제시하고 그 결과에 따른 행위를 지시하는 것이다.
+
+조건문(conditional statement)를 통해 이를 수행할 수 있다. 조건문은 주어진 조건식(conditional expression)이 참(true)인지 거짓(false)인지에 따라 실행되어질 구문들의 집합니다.
+
+Javascript는 2가지의 조건문 if ... else와 switch를 제공한다.
+
+== 2.1 if 문
+if 문은 주어진 조건식을 평가하여 논리적 참, 거짓을 구별하는 구문이다.
+조건문의 평가 결과가 참(true)일 경우, if 문 직후에 존재하는 코드 블럭이 실행된다. 거짓(false)일 경우, else 구문 직후에 존재하는 코드 블럭이 실행된다.(else if와 else 구문은 option이다.)
+
+var hour = 20;
+var greeting;
+
+// if 문
+if( hour < 18 ){
+ greeting = "Good day";
+}
+
+console.log(greeting);
+
+//else 문
+if( hour < 18 ){
+}
