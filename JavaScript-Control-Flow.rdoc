@@ -55,4 +55,173 @@ console.log(greeting);
 
 //else 문
 if( hour < 18 ){
+ greeting = "Good day";
+}else{
+ greeting = "Good evening";
 }
+
+console.log(greeting);
+
+// else if 문
+if( hour < 10){
+  greeting = "Good morning";
+}else if( hour < 20 ){
+  greeting = "Good day";
+}else {
+  greeting = "Good evening";
+}
+
+console.log(greeting)
+
+
+== 2.2 switch 문
+
+switch문의 경우, switch변수의 값과 일치되는 case문으로 실행 순서가 이동하게 된다. switch변수의 값과 일치되는 case문이 없다면 실행 순서는 default로 이동한다.
+
+var color = "red";
+switch(color){
+case "yellow"
+  console.log("yellow colotr");
+case "red"
+  console.log("red color");
+case "blue"
+  console.log("blue color");
+default :
+  console.log("no known color specified");
+}
+
+break keyword 는 switch 구문에서 탈출하는 역할을 수행한다. break가 없다면 실행 순서는 다음 case문으로 이동한다.
+
+var color ="red";
+
+switch(color){
+ case "yellow"
+  console.log("yellow color");
+  break;
+ case "red"
+   console.log("red color");
+  break;
+ case "blue"
+   console.log("blue color")
+  break;
+ default:
+  console.log("no known color specified")   
+}
+
+default문의 break는 생략하여도 무방하다. 이유는 default문이 가장 마지막에 위치하므로 다음 구문으로 이동할 수 없기 때문이다.
+
+== 3. 반복문(Loop)
+반복문은 주어진 조건식(conditional expression)이 참인 경우 코드 블록을 실행한다.
+그 후 조건식을 다시 검사하여 여전히 참인 경우 코드 블록을 다시 실행하며 이는 조건식이 거짓일 때까지 반복된다.
+Javascript는 3가지 반복문 for, while, do while 을 제공한다.
+
+== 3.1 for문
+
+가장 일반적으로 사용되는 반복문이다. 일정 횟수만큼 반복 실행해야 할 때 사용한다.
+
+for( var i = 0 ; i< 3; i++){
+  console.log(i);
+}
+
+== 3.2 while 문
+
+반복횟수를 정확히 알지 못할 때 사용한다.
+
+var i = 0;
+while (i < 3){
+  console.log(i);
+  i++;
+}
+
+== 3.3 do while 문
+
+while문과 매우 유사하나 코드블록은 최소 1회 이상 실행된다.
+
+var i = 0;
+do{
+  console.log(i);
+  i++;
+}while( i < 3 );
+
+== 3.4 break
+
+반복문을 탈출할 때 사용하는 키워드이다. break문을 감싸는 반복문 하나를 탈출한다.
+
+var i = 0 ;
+while (1){
+  if( i > 3 )break;
+
+  console.log("The number is "+ i);
+  i++;
+}
+
+==3.5 contine
+
+continue문 이후의 구문은 실행 생략하고 반복문의 조건검사 위치로 이동한다,
+
+for(var i = 0; i < 5 ; i++){
+  if( i % 2 == 0 )continue;
+  console.log("The number is" + i);
+}
+
+== 4. 평가(Evaluating)
+
+흐름제어를 위해서는 조건식을 평가하여 논리적 참,거짓을 구별한 후 평가 결과에 따라 의사결정을 하는 것이 일반적이다..
+조건식(conditional expression)은 표현식(expression)의 일종이다. 따라서 피연산자와 이항연산자로 구성된 일반적 표현식뿐만 아니라 문자열이나 숫자와 같은 리터럴 값, 변수, 내장값들(true, false, null, undefined, Nan, Infinity ...)등 또한 조건식으로 사용될 수 있다.
+
+이떄 자바스크립트는 암묵적 강제 형 변환을 통해 조건식을 평가한다.
+
+== 3.1 암묵적 강제 형 변환(Type coercion)
+
+Javascript는 context(문맥)을 고려하여 내부적으로 자료형을 암묵적으로 강제 변환하여 작업을 완료할 수 있다. 이는 의도하지 않은 값을 만들어낼 수 있어 주의가 필요하다.
+
+console.log('1' > 0);    //logs true
+console.log(1 + '2');    //logs '12'
+console.log(2 - '1')     //logs 1
+console.log('10' == 10);  //logs true
+console.log('10' === 10); //logs false
+console.log(undefined == null); //logs true
+console.log(undefined === null) //logs false
+
+== 3.2 Type Conversion Table
+
+Original Value	Converted to Number	Converted to String	Converted to Boolean
+false	0	“false”	false
+true	1	“true”	true
+0	0	“0”	false
+1	1	“1”	true
+“0”	0	“0”	true
+“1”	1	“1”	true
+NaN	NaN	“NaN”	false
+Infinity	Infinity	“Infinity”	true
+-Infinity	-Infinity	“-Infinity”	true
+””	0	””	false
+“20”	20	“20”	true
+“twenty”	NaN	“twenty”	true
+[ ]	0	””	true
+[20]	20	“20”	true
+[10,20]	NaN	“10,20”	true
+[“twenty”]	NaN	“twenty”	true
+[“ten”,”twenty”]	NaN	“ten,twenty”	true
+function(){}	NaN	“function(){}”	true
+{ }	NaN	“[object Object]”	true
+null	0	“null”	false
+undefined	NaN	“undefined”	false
+
+var x = false;
+console.log("Number : "+Number(x));
+console.log("String : "+String(x));
+console.log("Boolean : "+Boolean(x));
+
+== 3.3 Truthy & Falsy values
+
+아래 값들은 Boolean context에서 false로 평가된다.
+* false
+* undefined
+* null
+* 0
+* NaN(Not a Number)
+* ""(빈문자열)
+
+이들을 Falsy values 라 한다.
+Falsy values 이외의 값들(object포함)은 모두 true로 평가된다. 이들을 Truthy values라 한다.
