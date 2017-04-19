@@ -225,3 +225,57 @@ console.log("Boolean : "+Boolean(x));
 
 이들을 Falsy values 라 한다.
 Falsy values 이외의 값들(object포함)은 모두 true로 평가된다. 이들을 Truthy values라 한다.
+
+var x = false;
+if(!x)  console.log(x+"is falsy value");
+
+x= = undefined;
+if(!x)  console.log(x+"is falsy value");
+
+x = null;
+if(!x)  console.log(x+"is falsy value");
+
+x = 0; 
+if(!x) console.log(x+"is falsy value");
+
+x = NaN;
+if(!x) console.log(x+"is falsy value");
+
+x = "";
+if(!x) console.log(x+"is falsy value");
+
+== 3.4 Checking equality
+
+//logs false !!!!
+console.log(null == false);
+console.log(undefined == false);
+console.log(null == 0);
+console.log(undefined == 0);
+console.log(undefined === nul);
+console.log(NaN == null);
+console.log(NaN == NaN);
+
+두 값을 비교할 때에 동등연산자(==, !=)보다 일치연사자(===,!==)를 사용하여야 한다.
+
+== 3.5 Checking existence
+
+단항 연사자를 활용한 존재 확인이 가능하다. 즉, 객체나 배열(배열도 객체이다)이 값을 가지고 있으면 truthy value로 취급된다. 
+이를 이용하여 존재여부를 확인할 수 있다.
+
+if(document.getElementById('header')){
+ //요소가 존재함 : 필요한 작업을 수행
+}else {
+ //요소가 존재하지 않음 : 필요한 작업을 수행
+}
+
+아래 예는 위의 예와는 다른 의미이다. 객체의 존재는 truthy value 로 취급하지만, Boolean 값 true 와 같지는 않다.
+
+if (doument.getElementById('header') == true) // this condition evaluates to false
+
+아래 예와 같은 경우를 주의해야 한다
+
+var b = new Boolean(false);
+if(b) // this condition evaluate to true
+
+
+
