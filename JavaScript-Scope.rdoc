@@ -1,0 +1,106 @@
+Scope(유효범위)는 자바스크립트를 포함한 모든 프로그래밍 언어의 기본적인 개념으로 확실한 이해가 필요하다.
+
+Scope란 변수에의 접근성과 생존기간(life-cycle)을 의미한다. 달리 말하자면 변수가 가지고 있는 참조 범위를 의미한다.
+
+자바스크립트의 Scope종류는 다음과 같다.
+
+(({(({=== === 전역 Scope(Global scope)
+코드 어디서든지 참조할 수 있다.
+}))}))
+
+(({(({=== === 지역 Scope(Local scope or Function-level scope)
+정의된 함수 내에서만 참조할 수 있다.
+}))}))
+
+모든 변수는 Scope를 갖는다.
+
+(({(({=== === 전역 변수(Global variable)
+전역 Scope를 갖는 변수
+}))}))
+
+(({(({=== === 지역 변수(Local variable)
+지역 Scope를 갖는 변수
+}))}))
+
+변수는 선언 위치(전역 또는 지역)에 의해 Scope를 가지게 된다.즉 전역에서 선언된 변수는  전역 Scope를 갖는 전역 변수이고, 지역(자바스크립트의 경우 함수 내부)에서 선언된 변수는 지역 Scope를 갖는 지역 변수가 된다.
+
+예를 들어 어떤 변수가 전역에서 선언되었다면 이 변수는 전역 Scope를 갖는 전역 변수이고 전역(코드 어디서든지)에서 참조할 수 있다. 만일 어떤 변수가 지역(함수 내부)에서 선언되었다면 이 변수는 지역 Scope를 갖는 지역 변수이고 지역에서만 참조할 수 있다.
+
+자바스크립트의 Scope는 타 언어와는 다른 특징을 가지고 있다.
+
+대부분의 C-family language는 block-level scope를 사용한다. block-level scope란 code block({...})내에서 유효한 scope를 의미한다. 여기서 "유효하다"라는 것은"참조(접근)할 수 있다"라는 뜻이다.
+
+int main(void){
+ // block-level scope
+ if(1){
+   int x = 5;
+   print("x=%d\n",x);
+}
+
+printf("x = %d\n",x);
+
+ return 0;
+}
+
+위의 C언어 코드를 보면 if문 내에서 선언된 변수 x는 if문 코드 블럭 내에서만 유효하다. 즉, if문 코드 블럭 밖에서는 참조가 불가능하다.
+
+하지만 자바스크립트는 function-level scope를 사용한다. function-level scope란 함수 코드 블럭 내에서 선언된 변수는 함수 코드 블럭 내에서만 유효하고 함수 외부에서는 유효하지 않다(참조할 수 없다)는 것이다.
+
+단.ECMAScript 6에서 도입된 let keyword를 사용하면 block-level scope를 사용할 수 있다.
+
+var x = 0;
+{
+  var x = 1;
+  console.log(x); //1
+}
+console.log(x); //1
+
+let y = 0;
+{
+  let y = 1;
+  console.log(y); //1
+}
+console.log(y); //0
+
+== 1. Global scope
+
+글로벌 영역에 변수를 선언하면 이 변수는 어느 곳에서든지 참조할 수 있는 global scope를 갖는 전역 변수가 된다. 전역 변수는 전역 객체(Global Object) window의 속성이다.
+
+var global = 'global';
+
+function foo(){
+ var local = 'local';
+ console.log(global);
+ console.log(local);
+}
+foo();
+
+console.log(global);
+console.log(local); //Uncaught ReferenceError: local is not defined
+
+변수 global는 함수 영역 밖의 글로벌 영역에서 선언되었다. 자바스크립트는 타 언어와는 달리 특별한 시작점이 없어서 위 코드와 같이 글로벌 영역에 변수나 함수를 선언하기 쉽다.
+
+C언어의 경우 main함수가 시작점이 되기 때문에 대부분은 코드는 main함수 내에 포함된다. C언어의 경우 전역 변수를 선언하기 위해서는 의도적으로 main함수 밖에 변수를 선언하여야 한다.
+
+#include <stdio.h>
+
+?* global variable declaration */
+int g; 
+
+int main(){
+
+  //local variable declaration
+  int a,b;
+
+  //actual initialization
+  a = 10;
+  b = 20;
+  g = a + b;
+ 
+  printf("value of a = %d, b = %d and g = %d\n",a,b,g);
+
+ return 0;
+}
+
+ 
+
